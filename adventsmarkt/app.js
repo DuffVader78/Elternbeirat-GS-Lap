@@ -178,19 +178,19 @@
     var max = Math.max(Math.round(z2 * 1.3), t);
     function pct(v) { return Math.min(100, 100 * v / max).toFixed(2) + '%'; }
     var msg;
-    if (t < z1) msg = 'Noch <b>' + (z1 - t) + ' Tüten</b> bis zum Ziel von ' + z1 + '.';
-    else if (t < z2) msg = '🎉 Ziel erreicht! Noch <b>' + (z2 - t) + ' Tüten</b> bis zum Zusatzziel von ' + z2 + '.';
-    else if (t === z2) msg = '🎉 Zusatzziel erreicht! Alles, was jetzt noch kommt, ist Bonus.';
-    else msg = '🌟 Alle Ziele erreicht, dazu <b>' + (t - z2) + ' Bonus-Tüten</b>!';
+    if (t < z1) msg = 'Bis zum Minimum von ' + z1 + ' fehlen noch <b>' + (z1 - t) + ' Tüten</b>. Unser Wunschziel sind ' + z2 + '.';
+    else if (t < z2) msg = '🙌 Das Minimum ist geschafft, danke! Bis zum Wunschziel von ' + z2 + ' fehlen noch <b>' + (z2 - t) + ' Tüten</b>. Bitte tragt euch weiter ein!';
+    else if (t === z2) msg = '🎉 Wunschziel erreicht, vielen Dank! Weitere Plätzchen sind als Bonus weiterhin willkommen.';
+    else msg = '🌟 Wunschziel erreicht, dazu <b>' + (t - z2) + ' Bonus-Tüten</b>. Vielen Dank! Weitere Plätzchen sind weiterhin willkommen.';
     return '<div class="goal' + (compact ? ' compact' : '') + '">' +
-      '<div class="goal-head"><div><span class="goal-num">' + t + '</span> <span class="goal-unit">Tüten</span></div>' +
+      '<div class="goal-head"><div><span class="goal-num">' + t + '</span> <span class="goal-unit">von ' + z2 + ' Tüten</span></div>' +
       '<div class="goal-sub">≈ ' + st.stueck + ' Plätzchen · ' + st.familien + (st.familien === 1 ? ' Familie' : ' Familien') + ' · ' + st.sorten + (st.sorten === 1 ? ' Sorte' : ' Sorten') + '</div></div>' +
-      '<div class="goal-track" role="img" aria-label="' + t + ' von ' + z1 + ' Tüten">' +
+      '<div class="goal-track" role="img" aria-label="' + t + ' von ' + z2 + ' Tüten">' +
       '<i class="f1" style="width:' + pct(Math.min(t, z1)) + '"></i>' +
       (t > z1 ? '<i class="f2" style="left:' + pct(z1) + ';width:calc(' + pct(Math.min(t, z2)) + ' - ' + pct(z1) + ')"></i>' : '') +
       (t > z2 ? '<i class="f3" style="left:' + pct(z2) + ';width:calc(' + pct(t) + ' - ' + pct(z2) + ')"></i>' : '') +
       '<span class="mark" style="left:' + pct(z1) + '"></span><span class="mark" style="left:' + pct(z2) + '"></span></div>' +
-      '<div class="goal-labels"><span style="left:' + pct(z1) + '">Ziel ' + z1 + '</span><span style="left:' + pct(z2) + '">Zusatz ' + z2 + '</span><span class="bonus">Bonus</span></div>' +
+      '<div class="goal-labels"><span class="min" style="left:' + pct(z1) + '">Minimum ' + z1 + '</span><span style="left:' + pct(z2) + '">Wunschziel ' + z2 + '</span><span class="bonus">Bonus</span></div>' +
       '<div class="goal-msg">' + msg + '</div></div>';
   }
 

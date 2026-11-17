@@ -163,7 +163,9 @@ ol.list li{padding:4px 0}
 .goal-track .mark{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55}
 .goal-labels{position:relative;height:20px;font-size:12px;color:var(--mut);margin-top:3px}
 .goal-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.goal-labels span.min{transform:translateX(-100%);padding-right:4px}
 .goal-labels span.bonus{right:0;transform:none;font-style:italic}
+@media (max-width:480px){.goal-labels span.bonus{display:none}}
 .goal-msg{margin-top:6px;font-size:15px}
 
 /* Plätzchen: Formular */

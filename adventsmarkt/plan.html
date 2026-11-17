@@ -385,8 +385,8 @@
     var t = st.tueten, z1 = P.zielTueten, z2 = P.zusatzZielTueten, max = Math.max(Math.round(z2 * 1.3), t);
     var bw = W - 2 * M, bx = M, by = 40, bh = 6;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(0);
-    doc.text(t + ' Tüten', M, 34);
-    var tw = doc.getTextWidth(t + ' Tüten');
+    doc.text(t + ' von ' + z2 + ' Tüten', M, 34);
+    var tw = doc.getTextWidth(t + ' von ' + z2 + ' Tüten');
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, grey);
     doc.text('aus ca. ' + st.stueck + ' Plätzchen (ca. ' + P.stueckProTuete + ' pro Tüte)  ·  ' + st.familien + ' Familien  ·  ' + st.sorten + ' Sorten', M + tw + 5, 34);
     function px(v) { return bx + bw * Math.min(v, max) / max; }
@@ -398,7 +398,7 @@
     [z1, z2].forEach(function (z, i) {
       doc.line(px(z), by - 1.5, px(z), by + bh + 1.5);
       doc.setFontSize(8.5); doc.setTextColor(80);
-      doc.text((i ? 'Zusatzziel ' : 'Ziel ') + z, px(z), by + bh + 5, { align: 'center' });
+      doc.text((i ? 'Wunschziel ' : 'Minimum ') + z, px(z), by + bh + 5, { align: 'center' });
     });
 
     var y = by + bh + 13;
